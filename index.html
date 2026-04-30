@@ -2,16 +2,22 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>فيكتور شيلف | Full Design System Kit</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
         body {
             font-family: 'IBM Plex Sans Arabic', sans-serif;
             scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
         .premium-gradient {
             background: linear-gradient(135deg, #110144 0%, #2a0b8a 100%);
@@ -90,42 +96,121 @@
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-10px); }
         }
+
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem !important;
+                line-height: 1.2 !important;
+            }
+            .hero-subtitle {
+                font-size: 1.1rem !important;
+            }
+            .countdown-digit {
+                width: 3.5rem !important;
+                height: 3.5rem !important;
+                font-size: 1.25rem !important;
+            }
+            .countdown-label {
+                font-size: 0.65rem !important;
+            }
+            .section-padding {
+                padding-top: 3rem !important;
+                padding-bottom: 3rem !important;
+            }
+            .card-padding {
+                padding: 1.5rem !important;
+            }
+            .card-radius {
+                border-radius: 1.5rem !important;
+            }
+            .btn-mobile {
+                padding: 1rem 1.5rem !important;
+                font-size: 1rem !important;
+            }
+            .price-text {
+                font-size: 2.5rem !important;
+            }
+            .grid-mobile {
+                gap: 1rem !important;
+            }
+            .problem-solution-grid {
+                gap: 2rem !important;
+            }
+            .motivational-overlay {
+                padding-bottom: 1.5rem !important;
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+            .motivational-title {
+                font-size: 1.5rem !important;
+            }
+            .motivational-text {
+                font-size: 0.875rem !important;
+            }
+            .faq-title {
+                font-size: 1.1rem !important;
+            }
+            .nav-mobile {
+                display: none !important;
+            }
+            .header-mobile {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+            .logo-mobile {
+                height: 2rem !important;
+            }
+        }
+
+        /* Smooth scrolling for iOS */
+        @supports (-webkit-touch-callout: none) {
+            body {
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+
+        /* Prevent text selection on buttons */
+        .no-select {
+            -webkit-user-select: none;
+            user-select: none;
+        }
     </style>
 <base target="_blank">
 </head>
 <body class="bg-[#fafafa] text-[#110144] overflow-x-hidden">
 
     <!-- Discount Banner -->
-    <div class="bg-[#110144] text-white py-2.5 text-center text-sm font-medium border-b border-white/10">
+    <div class="bg-[#110144] text-white py-2.5 text-center text-xs md:text-sm font-medium border-b border-white/10 px-4">
         استخدم كود الخصم <span class="bg-[#6836ea] px-2 py-0.5 rounded font-bold mx-1">D50</span> للحصول على خصم 50% فوراً
     </div>
 
     <!-- Header -->
     <header class="sticky top-0 w-full z-50 bg-white/70 backdrop-blur-xl border-b border-gray-100">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <img src="https://imgg.io/images/2026/04/29/723e70c76f0473409b5177e39d0d9820.png" alt="Logo" class="h-9 w-auto">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between header-mobile">
+            <div class="flex items-center gap-2 md:gap-3">
+                <img src="https://imgg.io/images/2026/04/29/723e70c76f0473409b5177e39d0d9820.png" alt="Logo" class="h-7 md:h-9 w-auto logo-mobile">
             </div>
-            <nav class="hidden md:flex gap-8 font-medium text-gray-600">
+            <nav class="hidden md:flex gap-8 font-medium text-gray-600 nav-mobile">
                 <a href="#features" class="hover:text-[#6836ea] transition-colors">المميزات</a>
                 <a href="#included" class="hover:text-[#6836ea] transition-colors">محتويات الحزمة</a>
                 <a href="#faq" class="hover:text-[#6836ea] transition-colors">الأسئلة</a>
             </nav>
-            <a href="https://vectorshelfe.lemonsqueezy.com/" class="bg-[#6836ea] text-white px-7 py-3 rounded-xl font-bold btn-glow transition-all active:scale-95">
+            <a href="https://vectorshelfe.lemonsqueezy.com/" class="bg-[#6836ea] text-white px-4 md:px-7 py-2.5 md:py-3 rounded-xl font-bold btn-glow transition-all active:scale-95 text-sm md:text-base no-select">
                 ابدأ الآن
             </a>
         </div>
     </header>
 
     <!-- 1. Hero Section -->
-    <section class="relative pt-24 pb-32 px-6 overflow-hidden">
+    <section class="relative pt-12 md:pt-24 pb-16 md:pb-32 px-4 md:px-6 overflow-hidden">
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 opacity-30">
             <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#6836ea] blur-[120px] rounded-full"></div>
             <div class="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] bg-[#110144] blur-[120px] rounded-full"></div>
         </div>
 
         <div class="max-w-5xl mx-auto text-center">
-            <div class="inline-flex items-center gap-2 section-tag mb-8">
+            <div class="inline-flex items-center gap-2 section-tag mb-4 md:mb-8 text-xs md:text-sm">
                 <span class="relative flex h-2 w-2">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#6836ea] opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-[#6836ea]"></span>
@@ -134,67 +219,67 @@
             </div>
 
             <!-- Limited Time Offer Badge -->
-            <div class="limited-badge text-white px-6 py-2 rounded-full text-sm font-bold mb-6 inline-flex items-center gap-2 pulse-badge">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path></svg>
+            <div class="limited-badge text-white px-4 md:px-6 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-bold mb-4 md:mb-6 inline-flex items-center gap-2 pulse-badge no-select">
+                <svg class="w-3 h-3 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path></svg>
                 عرض محدود لمدة 48 ساعة فقط!
             </div>
 
             <!-- Countdown Timer -->
-            <div class="countdown-container max-w-2xl mx-auto mb-10 p-6 rounded-3xl">
-                <p class="text-white/80 text-sm font-medium mb-4">⏰ ينتهي العرض يوم السبت الساعة 10:00 مساءً</p>
-                <div class="flex justify-center gap-3 md:gap-6" id="countdown">
+            <div class="countdown-container max-w-lg md:max-w-2xl mx-auto mb-6 md:mb-10 p-3 md:p-6 rounded-2xl md:rounded-3xl">
+                <p class="text-white/80 text-xs md:text-sm font-medium mb-2 md:mb-4">⏰ ينتهي العرض يوم السبت الساعة 10:00 مساءً</p>
+                <div class="flex justify-center gap-2 md:gap-6" id="countdown">
                     <div class="text-center">
-                        <div class="countdown-digit w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-2xl md:text-3xl font-black text-white mb-2" id="days">02</div>
-                        <span class="text-white/60 text-xs font-medium">يوم</span>
+                        <div class="countdown-digit w-14 h-14 md:w-20 md:h-20 rounded-xl md:rounded-2xl flex items-center justify-center text-xl md:text-3xl font-black text-white mb-1 md:mb-2" id="days">02</div>
+                        <span class="text-white/60 text-[10px] md:text-xs font-medium countdown-label">يوم</span>
                     </div>
                     <div class="text-center flex items-center justify-center">
-                        <span class="text-white/40 text-2xl font-bold">:</span>
+                        <span class="text-white/40 text-xl md:text-2xl font-bold">:</span>
                     </div>
                     <div class="text-center">
-                        <div class="countdown-digit w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-2xl md:text-3xl font-black text-white mb-2" id="hours">05</div>
-                        <span class="text-white/60 text-xs font-medium">ساعة</span>
+                        <div class="countdown-digit w-14 h-14 md:w-20 md:h-20 rounded-xl md:rounded-2xl flex items-center justify-center text-xl md:text-3xl font-black text-white mb-1 md:mb-2" id="hours">05</div>
+                        <span class="text-white/60 text-[10px] md:text-xs font-medium countdown-label">ساعة</span>
                     </div>
                     <div class="text-center flex items-center justify-center">
-                        <span class="text-white/40 text-2xl font-bold">:</span>
+                        <span class="text-white/40 text-xl md:text-2xl font-bold">:</span>
                     </div>
                     <div class="text-center">
-                        <div class="countdown-digit w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-2xl md:text-3xl font-black text-white mb-2" id="minutes">08</div>
-                        <span class="text-white/60 text-xs font-medium">دقيقة</span>
+                        <div class="countdown-digit w-14 h-14 md:w-20 md:h-20 rounded-xl md:rounded-2xl flex items-center justify-center text-xl md:text-3xl font-black text-white mb-1 md:mb-2" id="minutes">08</div>
+                        <span class="text-white/60 text-[10px] md:text-xs font-medium countdown-label">دقيقة</span>
                     </div>
                     <div class="text-center flex items-center justify-center">
-                        <span class="text-white/40 text-2xl font-bold">:</span>
+                        <span class="text-white/40 text-xl md:text-2xl font-bold">:</span>
                     </div>
                     <div class="text-center">
-                        <div class="countdown-digit w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-2xl md:text-3xl font-black text-white mb-2" id="seconds">00</div>
-                        <span class="text-white/60 text-xs font-medium">ثانية</span>
+                        <div class="countdown-digit w-14 h-14 md:w-20 md:h-20 rounded-xl md:rounded-2xl flex items-center justify-center text-xl md:text-3xl font-black text-white mb-1 md:mb-2" id="seconds">00</div>
+                        <span class="text-white/60 text-[10px] md:text-xs font-medium countdown-label">ثانية</span>
                     </div>
                 </div>
             </div>
 
-            <h1 class="text-5xl md:text-8xl font-black mb-8 leading-[1.1] tracking-tight text-[#110144]">
-                صمم <span class="text-gradient">بسرعة الضوء</span> <br> 
+            <h1 class="text-4xl md:text-8xl font-black mb-4 md:mb-8 leading-[1.1] tracking-tight text-[#110144] hero-title">
+                صمم <span class="text-gradient">بسرعة الضوء</span> <br class="hidden md:block"> 
                 وقدّم أعمالك كالمحترفين
             </h1>
 
-            <p class="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed font-light">
+            <p class="text-lg md:text-2xl text-gray-600 mb-8 md:mb-12 max-w-3xl mx-auto leading-relaxed font-light hero-subtitle px-2">
                 وفر 100+ ساعة من العمل الممل. امتلك أضخم مكتبة موك-آب منظمة وقوالب هوية جاهزة للتسليم الفوري.
             </p>
 
-            <div class="flex flex-col items-center gap-6">
-                <div class="group relative">
-                    <a href="https://vectorshelfe.lemonsqueezy.com/" class="relative inline-block bg-[#6836ea] text-white text-xl px-14 py-6 rounded-2xl font-bold shadow-2xl shadow-[#6836ea]/30 hover:bg-[#110144] transition-all transform hover:-translate-y-1">
+            <div class="flex flex-col items-center gap-4 md:gap-6">
+                <div class="group relative w-full max-w-sm md:max-w-none px-4 md:px-0">
+                    <a href="https://vectorshelfe.lemonsqueezy.com/" class="relative inline-block w-full md:w-auto bg-[#6836ea] text-white text-lg md:text-xl px-8 md:px-14 py-4 md:py-6 rounded-2xl font-bold shadow-2xl shadow-[#6836ea]/30 hover:bg-[#110144] transition-all transform hover:-translate-y-1 no-select btn-mobile">
                         امتلك الحزمة كاملة الآن
                     </a>
                 </div>
                 <div class="flex flex-col items-center">
-                    <div class="flex items-center gap-3">
-                        <span class="text-gray-400 line-through text-lg">338 SAR</span>
-                        <span class="text-3xl font-black text-[#110144]">169 SAR</span>
-                        <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-sm font-bold">خصم 50%</span>
+                    <div class="flex items-center gap-2 md:gap-3">
+                        <span class="text-gray-400 line-through text-base md:text-lg">338 SAR</span>
+                        <span class="text-2xl md:text-3xl font-black text-[#110144] price-text">169 SAR</span>
+                        <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs md:text-sm font-bold">خصم 50%</span>
                     </div>
-                    <p class="text-sm text-gray-500 mt-2">السعر شامل الضريبة • كود الخصم: <span class="font-bold text-[#6836ea]">D50</span></p>
-                    <p class="text-sm text-gray-400 mt-1 flex items-center gap-1">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    <p class="text-xs md:text-sm text-gray-500 mt-2">السعر شامل الضريبة • كود الخصم: <span class="font-bold text-[#6836ea]">D50</span></p>
+                    <p class="text-xs md:text-sm text-gray-400 mt-1 flex items-center gap-1">
+                        <svg class="w-3 h-3 md:w-4 md:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                         تحميل فوري – وصول مباشر
                     </p>
                 </div>
@@ -203,22 +288,22 @@
     </section>
 
     <!-- Motivational Image Section -->
-    <section class="py-12 px-6">
+    <section class="py-6 md:py-12 px-4 md:px-6">
         <div class="max-w-6xl mx-auto">
-            <div class="motivational-image-container relative bg-gradient-to-br from-[#110144] to-[#2a0b8a] p-2 rounded-[2.5rem]">
-                <div class="relative rounded-[2rem] overflow-hidden">
-                    <img src="https://imgg.io/images/2026/04/30/590534b5c7ac66d8d91aab91431f45d6.png" alt="محفز للمصممين - احترافية التصميم" class="w-full h-auto object-cover">
+            <div class="motivational-image-container relative bg-gradient-to-br from-[#110144] to-[#2a0b8a] p-1.5 md:p-2 rounded-2xl md:rounded-[2.5rem]">
+                <div class="relative rounded-[1.5rem] md:rounded-[2rem] overflow-hidden">
+                    <img src="https://imgg.io/images/2026/04/30/590534b5c7ac66d8d91aab91431f45d6.png" alt="محفز للمصممين - احترافية التصميم" class="w-full h-auto object-cover" loading="lazy">
 
                     <!-- Overlay Content -->
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#110144]/90 via-transparent to-transparent flex items-end justify-center pb-12 px-6">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#110144]/95 via-[#110144]/30 to-transparent flex items-end justify-center pb-6 md:pb-12 px-4 md:px-6 motivational-overlay">
                         <div class="text-center max-w-2xl">
-                            <div class="floating-badge bg-white/20 backdrop-blur-md border border-white/30 text-white px-6 py-3 rounded-full text-sm font-bold mb-4 inline-flex items-center gap-2">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <div class="floating-badge bg-white/20 backdrop-blur-md border border-white/30 text-white px-3 md:px-6 py-1.5 md:py-3 rounded-full text-xs md:text-sm font-bold mb-2 md:mb-4 inline-flex items-center gap-1.5 md:gap-2">
+                                <svg class="w-3 h-3 md:w-5 md:h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
                                 انضم لآلاف المصممين المحترفين
                             </div>
-                            <h3 class="text-3xl md:text-4xl font-black text-white mb-3">لا تفوّت فرصة الارتقاء بأعمالك</h3>
-                            <p class="text-white/80 text-lg mb-6">كل المصممين الناجحين يستخدمون أدوات احترافية. حان وقتك الآن للانضمام إليهم.</p>
-                            <a href="https://vectorshelfe.lemonsqueezy.com/" class="inline-block bg-[#6836ea] text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-white hover:text-[#110144] transition-all transform hover:scale-105 shadow-lg">
+                            <h3 class="text-xl md:text-4xl font-black text-white mb-2 md:mb-3 motivational-title">لا تفوّت فرصة الارتقاء بأعمالك</h3>
+                            <p class="text-white/80 text-sm md:text-lg mb-4 md:mb-6 motivational-text">كل المصممين الناجحين يستخدمون أدوات احترافية. حان وقتك الآن للانضمام إليهم.</p>
+                            <a href="https://vectorshelfe.lemonsqueezy.com/" class="inline-block bg-[#6836ea] text-white px-6 md:px-10 py-3 md:py-4 rounded-xl md:rounded-2xl font-bold text-sm md:text-lg hover:bg-white hover:text-[#110144] transition-all transform hover:scale-105 shadow-lg no-select">
                                 ابدأ رحلتك الآن
                             </a>
                         </div>
@@ -229,44 +314,44 @@
     </section>
 
     <!-- 2. Problem/Solution Flow -->
-    <section class="py-24 px-6 bg-white border-y border-gray-100">
+    <section class="py-12 md:py-24 px-4 md:px-6 bg-white border-y border-gray-100 section-padding">
         <div class="max-w-7xl mx-auto">
-            <div class="grid md:grid-cols-2 gap-20 items-center">
-                <div class="space-y-8">
-                    <div class="section-tag w-fit">المشكلة</div>
-                    <h2 class="text-4xl font-bold leading-tight">لماذا يقضي المصممون 70% من وقتهم في البحث بدلاً من الإبداع؟</h2>
-                    <div class="space-y-6">
-                        <div class="flex gap-4">
-                            <div class="flex-shrink-0 w-12 h-12 bg-red-50 text-red-500 rounded-full flex items-center justify-center font-bold">!</div>
+            <div class="grid md:grid-cols-2 gap-10 md:gap-20 items-center problem-solution-grid">
+                <div class="space-y-6 md:space-y-8">
+                    <div class="section-tag w-fit text-xs md:text-sm">المشكلة</div>
+                    <h2 class="text-2xl md:text-4xl font-bold leading-tight">لماذا يقضي المصممون 70% من وقتهم في البحث بدلاً من الإبداع؟</h2>
+                    <div class="space-y-4 md:space-y-6">
+                        <div class="flex gap-3 md:gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 bg-red-50 text-red-500 rounded-full flex items-center justify-center font-bold text-sm md:text-base">!</div>
                             <div>
-                                <h4 class="font-bold text-lg">تشتت الملفات</h4>
-                                <p class="text-gray-500">البحث في آلاف المواقع عن "موك-آب" بجودة مقبولة يقتل إنتاجيتك.</p>
+                                <h4 class="font-bold text-base md:text-lg">تشتت الملفات</h4>
+                                <p class="text-gray-500 text-sm md:text-base">البحث في آلاف المواقع عن "موك-آب" بجودة مقبولة يقتل إنتاجيتك.</p>
                             </div>
                         </div>
-                        <div class="flex gap-4">
-                            <div class="flex-shrink-0 w-12 h-12 bg-red-50 text-red-500 rounded-full flex items-center justify-center font-bold">!</div>
+                        <div class="flex gap-3 md:gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 bg-red-50 text-red-500 rounded-full flex items-center justify-center font-bold text-sm md:text-base">!</div>
                             <div>
-                                <h4 class="font-bold text-lg">البداية من الصفر</h4>
-                                <p class="text-gray-500">تصميم ملف دليل الهوية (Brand Guidelines) لكل عميل يستغرق أياماً من العمل الممل.</p>
+                                <h4 class="font-bold text-base md:text-lg">البداية من الصفر</h4>
+                                <p class="text-gray-500 text-sm md:text-base">تصميم ملف دليل الهوية (Brand Guidelines) لكل عميل يستغرق أياماً من العمل الممل.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="premium-gradient p-12 rounded-[3rem] text-white relative shadow-3xl overflow-hidden">
+                <div class="premium-gradient p-6 md:p-12 rounded-2xl md:rounded-[3rem] text-white relative shadow-3xl overflow-hidden card-radius card-padding">
                     <div class="absolute top-0 right-0 w-full h-full opacity-20 pointer-events-none">
                         <svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="2 2"/></svg>
                     </div>
                     <div class="relative z-10">
-                        <div class="bg-[#6836ea] w-fit px-4 py-1 rounded-full text-xs font-bold mb-6">الحل الذكي</div>
-                        <h3 class="text-3xl font-bold mb-6">فيكتور شيلف هو سلاحك السري</h3>
-                        <p class="text-white/80 leading-relaxed text-lg mb-8">
+                        <div class="bg-[#6836ea] w-fit px-3 md:px-4 py-1 rounded-full text-[10px] md:text-xs font-bold mb-4 md:mb-6">الحل الذكي</div>
+                        <h3 class="text-xl md:text-3xl font-bold mb-4 md:mb-6">فيكتور شيلف هو سلاحك السري</h3>
+                        <p class="text-white/80 leading-relaxed text-sm md:text-lg mb-6 md:mb-8">
                             لقد قمنا بتنظيم وفلترة أفضل الموارد العالمية ووضعناها بين يديك. ليست مجرد ملفات، بل هي "نظام عمل" يضمن لك السرعة والجودة الفائقة.
                         </p>
-                        <ul class="space-y-4">
-                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-[#6836ea]" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path></svg> تنظيم احترافي</li>
-                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-[#6836ea]" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path></svg> جودة 4K للعرض</li>
-                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-[#6836ea]" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path></svg> تحديثات مستمرة</li>
+                        <ul class="space-y-3 md:space-y-4">
+                            <li class="flex items-center gap-2 md:gap-3 text-sm md:text-base"><svg class="w-4 h-4 md:w-5 md:h-5 text-[#6836ea] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path></svg> تنظيم احترافي</li>
+                            <li class="flex items-center gap-2 md:gap-3 text-sm md:text-base"><svg class="w-4 h-4 md:w-5 md:h-5 text-[#6836ea] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path></svg> جودة 4K للعرض</li>
+                            <li class="flex items-center gap-2 md:gap-3 text-sm md:text-base"><svg class="w-4 h-4 md:w-5 md:h-5 text-[#6836ea] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path></svg> تحديثات مستمرة</li>
                         </ul>
                     </div>
                 </div>
@@ -275,53 +360,53 @@
     </section>
 
     <!-- 3. What's Included (Grid) -->
-    <section id="included" class="py-24 px-6">
-        <div class="max-w-7xl mx-auto text-center mb-16">
-            <div class="section-tag mx-auto w-fit mb-4">محتويات المجموعة</div>
-            <h2 class="text-4xl font-bold">بنينا لك المكتبة التي طالما حلمت بها</h2>
+    <section id="included" class="py-12 md:py-24 px-4 md:px-6 section-padding">
+        <div class="max-w-7xl mx-auto text-center mb-8 md:mb-16">
+            <div class="section-tag mx-auto w-fit mb-3 md:mb-4 text-xs md:text-sm">محتويات المجموعة</div>
+            <h2 class="text-2xl md:text-4xl font-bold">بنينا لك المكتبة التي طالما حلمت بها</h2>
         </div>
 
-        <div class="grid lg:grid-cols-2 gap-10">
+        <div class="grid lg:grid-cols-2 gap-4 md:gap-10 grid-mobile">
             <!-- Card 1 -->
-            <div class="bg-white p-12 rounded-[3rem] border border-gray-100 shadow-sm hover:shadow-xl transition-all group">
-                <div class="mb-10 flex justify-between items-start">
-                    <div class="w-20 h-20 bg-[#6836ea] text-white rounded-3xl flex items-center justify-center text-3xl font-black shadow-lg">60</div>
-                    <span class="bg-gray-100 text-gray-600 px-4 py-2 rounded-xl text-sm font-bold">Gigabytes</span>
+            <div class="bg-white p-6 md:p-12 rounded-2xl md:rounded-[3rem] border border-gray-100 shadow-sm hover:shadow-xl transition-all group card-padding card-radius">
+                <div class="mb-6 md:mb-10 flex justify-between items-start">
+                    <div class="w-14 h-14 md:w-20 md:h-20 bg-[#6836ea] text-white rounded-2xl md:rounded-3xl flex items-center justify-center text-2xl md:text-3xl font-black shadow-lg">60</div>
+                    <span class="bg-gray-100 text-gray-600 px-3 md:px-4 py-1.5 md:py-2 rounded-xl text-xs md:text-sm font-bold">Gigabytes</span>
                 </div>
-                <h3 class="text-3xl font-bold mb-6">مكتبة الموك-آب الشاملة</h3>
-                <p class="text-gray-500 text-lg leading-relaxed mb-8">
+                <h3 class="text-xl md:text-3xl font-bold mb-3 md:mb-6">مكتبة الموك-آب الشاملة</h3>
+                <p class="text-gray-500 text-sm md:text-lg leading-relaxed mb-6 md:mb-8">
                     أرشيف ضخم يضم آلاف الملفات PSD عالية الدقة. مغلفات، مطبوعات، أجهزة إلكترونية، لوحات طرق، والمزيد. كل ملف مجهز بـ "Smart Objects" للاستخدام بضغطة زر.
                 </p>
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-[#fafafa] p-4 rounded-2xl border border-gray-50 flex items-center gap-2">
-                        <div class="w-2 h-2 bg-[#6836ea] rounded-full"></div>
-                        <span class="text-sm font-bold">تنظيم ملفات 100%</span>
+                <div class="grid grid-cols-2 gap-2 md:gap-4">
+                    <div class="bg-[#fafafa] p-3 md:p-4 rounded-xl md:rounded-2xl border border-gray-50 flex items-center gap-2">
+                        <div class="w-2 h-2 bg-[#6836ea] rounded-full flex-shrink-0"></div>
+                        <span class="text-xs md:text-sm font-bold">تنظيم ملفات 100%</span>
                     </div>
-                    <div class="bg-[#fafafa] p-4 rounded-2xl border border-gray-50 flex items-center gap-2">
-                        <div class="w-2 h-2 bg-[#6836ea] rounded-full"></div>
-                        <span class="text-sm font-bold">دقة 300 DPI</span>
+                    <div class="bg-[#fafafa] p-3 md:p-4 rounded-xl md:rounded-2xl border border-gray-50 flex items-center gap-2">
+                        <div class="w-2 h-2 bg-[#6836ea] rounded-full flex-shrink-0"></div>
+                        <span class="text-xs md:text-sm font-bold">دقة 300 DPI</span>
                     </div>
                 </div>
             </div>
 
             <!-- Card 2 -->
-            <div class="bg-white p-12 rounded-[3rem] border border-gray-100 shadow-sm hover:shadow-xl transition-all group">
-                <div class="mb-10 flex justify-between items-start">
-                    <div class="w-20 h-20 bg-[#110144] text-white rounded-3xl flex items-center justify-center text-3xl font-black shadow-lg">05</div>
-                    <span class="bg-gray-100 text-gray-600 px-4 py-2 rounded-xl text-sm font-bold">Templates</span>
+            <div class="bg-white p-6 md:p-12 rounded-2xl md:rounded-[3rem] border border-gray-100 shadow-sm hover:shadow-xl transition-all group card-padding card-radius">
+                <div class="mb-6 md:mb-10 flex justify-between items-start">
+                    <div class="w-14 h-14 md:w-20 md:h-20 bg-[#110144] text-white rounded-2xl md:rounded-3xl flex items-center justify-center text-2xl md:text-3xl font-black shadow-lg">05</div>
+                    <span class="bg-gray-100 text-gray-600 px-3 md:px-4 py-1.5 md:py-2 rounded-xl text-xs md:text-sm font-bold">Templates</span>
                 </div>
-                <h3 class="text-3xl font-bold mb-6">قوالب أدلة الهوية (Brand Guidelines)</h3>
-                <p class="text-gray-500 text-lg leading-relaxed mb-8">
+                <h3 class="text-xl md:text-3xl font-bold mb-3 md:mb-6">قوالب أدلة الهوية (Brand Guidelines)</h3>
+                <p class="text-gray-500 text-sm md:text-lg leading-relaxed mb-6 md:mb-8">
                     نماذج جاهزة للتعديل في Illustrator و InDesign. مصممة لتجعل العميل ينبهر بطريقة عرضك للألوان، الخطوط، وتطبيقات الشعار. مظهر SaaS عصري تماماً.
                 </p>
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-[#fafafa] p-4 rounded-2xl border border-gray-50 flex items-center gap-2">
-                        <div class="w-2 h-2 bg-[#110144] rounded-full"></div>
-                        <span class="text-sm font-bold">Illustrator & InDesign</span>
+                <div class="grid grid-cols-2 gap-2 md:gap-4">
+                    <div class="bg-[#fafafa] p-3 md:p-4 rounded-xl md:rounded-2xl border border-gray-50 flex items-center gap-2">
+                        <div class="w-2 h-2 bg-[#110144] rounded-full flex-shrink-0"></div>
+                        <span class="text-xs md:text-sm font-bold">Illustrator & InDesign</span>
                     </div>
-                    <div class="bg-[#fafafa] p-4 rounded-2xl border border-gray-50 flex items-center gap-2">
-                        <div class="w-2 h-2 bg-[#110144] rounded-full"></div>
-                        <span class="text-sm font-bold">تعديل فوري وسهل</span>
+                    <div class="bg-[#fafafa] p-3 md:p-4 rounded-xl md:rounded-2xl border border-gray-50 flex items-center gap-2">
+                        <div class="w-2 h-2 bg-[#110144] rounded-full flex-shrink-0"></div>
+                        <span class="text-xs md:text-sm font-bold">تعديل فوري وسهل</span>
                     </div>
                 </div>
             </div>
@@ -329,45 +414,45 @@
     </section>
 
     <!-- 4. Before vs After (Modern) -->
-    <section class="py-24 px-6 bg-[#110144] overflow-hidden">
+    <section class="py-12 md:py-24 px-4 md:px-6 bg-[#110144] overflow-hidden section-padding">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-white mb-4">ارفع مستوى احترافيتك فوراً</h2>
-                <p class="text-white/50">كيف سيتغير يومك كمصمم بعد اقتناء الحزمة؟</p>
+            <div class="text-center mb-8 md:mb-16">
+                <h2 class="text-2xl md:text-4xl font-bold text-white mb-3 md:mb-4">ارفع مستوى احترافيتك فوراً</h2>
+                <p class="text-white/50 text-sm md:text-base">كيف سيتغير يومك كمصمم بعد اقتناء الحزمة؟</p>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-1">
-                <div class="bg-white/5 p-12 rounded-t-[3rem] md:rounded-tr-none md:rounded-r-[3rem] border-b md:border-b-0 md:border-l border-white/10">
-                    <div class="text-red-400 text-sm font-bold mb-6 flex items-center gap-2 italic">البحث اليدوي والمتعب</div>
-                    <ul class="space-y-6">
-                        <li class="flex gap-4 items-center text-white/40">
-                            <div class="w-6 h-6 border border-white/20 rounded-full flex items-center justify-center text-[10px]">✕</div>
+            <div class="grid md:grid-cols-2 gap-4 md:gap-1">
+                <div class="bg-white/5 p-6 md:p-12 rounded-2xl md:rounded-t-[3rem] md:rounded-tr-none md:rounded-r-[3rem] border-b md:border-b-0 md:border-l border-white/10 card-padding">
+                    <div class="text-red-400 text-xs md:text-sm font-bold mb-4 md:mb-6 flex items-center gap-2 italic">البحث اليدوي والمتعب</div>
+                    <ul class="space-y-4 md:space-y-6">
+                        <li class="flex gap-3 md:gap-4 items-center text-white/40 text-sm md:text-base">
+                            <div class="w-5 h-5 md:w-6 md:h-6 border border-white/20 rounded-full flex items-center justify-center text-[10px] flex-shrink-0">✕</div>
                             ساعات ضائعة في المواقع المجانية والمليئة بالإعلانات.
                         </li>
-                        <li class="flex gap-4 items-center text-white/40">
-                            <div class="w-6 h-6 border border-white/20 rounded-full flex items-center justify-center text-[10px]">✕</div>
+                        <li class="flex gap-3 md:gap-4 items-center text-white/40 text-sm md:text-base">
+                            <div class="w-5 h-5 md:w-6 md:h-6 border border-white/20 rounded-full flex items-center justify-center text-[10px] flex-shrink-0">✕</div>
                             جودة "موك-آب" رديئة تجعل تصميمك يبدو رخيصاً.
                         </li>
-                        <li class="flex gap-4 items-center text-white/40">
-                            <div class="w-6 h-6 border border-white/20 rounded-full flex items-center justify-center text-[10px]">✕</div>
+                        <li class="flex gap-3 md:gap-4 items-center text-white/40 text-sm md:text-base">
+                            <div class="w-5 h-5 md:w-6 md:h-6 border border-white/20 rounded-full flex items-center justify-center text-[10px] flex-shrink-0">✕</div>
                             تأخر في التسليم بسبب "الفوضى" في ملفاتك.
                         </li>
                     </ul>
                 </div>
-                <div class="bg-white/10 p-12 rounded-b-[3rem] md:rounded-bl-none md:rounded-l-[3rem] border border-[#6836ea]/30 relative">
-                    <div class="absolute top-4 left-4 bg-green-500 text-white text-[10px] px-2 py-1 rounded font-bold uppercase tracking-widest animate-pulse">موصى به</div>
-                    <div class="text-[#6836ea] text-sm font-bold mb-6 flex items-center gap-2 italic">نظام فيكتور شيلف</div>
-                    <ul class="space-y-6">
-                        <li class="flex gap-4 items-center text-white">
-                            <div class="w-6 h-6 bg-[#6836ea] rounded-full flex items-center justify-center text-[10px]">✓</div>
+                <div class="bg-white/10 p-6 md:p-12 rounded-2xl md:rounded-b-[3rem] md:rounded-bl-none md:rounded-l-[3rem] border border-[#6836ea]/30 relative card-padding">
+                    <div class="absolute top-3 md:top-4 left-3 md:left-4 bg-green-500 text-white text-[10px] px-2 py-1 rounded font-bold uppercase tracking-widest animate-pulse">موصى به</div>
+                    <div class="text-[#6836ea] text-xs md:text-sm font-bold mb-4 md:mb-6 flex items-center gap-2 italic">نظام فيكتور شيلف</div>
+                    <ul class="space-y-4 md:space-y-6">
+                        <li class="flex gap-3 md:gap-4 items-center text-white text-sm md:text-base">
+                            <div class="w-5 h-5 md:w-6 md:h-6 bg-[#6836ea] rounded-full flex items-center justify-center text-[10px] flex-shrink-0">✓</div>
                             مكتبة جاهزة بضغطة زر على جهازك مباشرة.
                         </li>
-                        <li class="flex gap-4 items-center text-white">
-                            <div class="w-6 h-6 bg-[#6836ea] rounded-full flex items-center justify-center text-[10px]">✓</div>
+                        <li class="flex gap-3 md:gap-4 items-center text-white text-sm md:text-base">
+                            <div class="w-5 h-5 md:w-6 md:h-6 bg-[#6836ea] rounded-full flex items-center justify-center text-[10px] flex-shrink-0">✓</div>
                             عرض مشاريعك بجودة عالمية تبرر "سعرك العالي".
                         </li>
-                        <li class="flex gap-4 items-center text-white">
-                            <div class="w-6 h-6 bg-[#6836ea] rounded-full flex items-center justify-center text-[10px]">✓</div>
+                        <li class="flex gap-3 md:gap-4 items-center text-white text-sm md:text-base">
+                            <div class="w-5 h-5 md:w-6 md:h-6 bg-[#6836ea] rounded-full flex items-center justify-center text-[10px] flex-shrink-0">✓</div>
                             تسليم أسرع بـ 3 أضعاف باستخدام القوالب الجاهزة.
                         </li>
                     </ul>
@@ -377,82 +462,86 @@
     </section>
 
     <!-- 5. Pricing (Focused) -->
-    <section id="pricing" class="py-32 px-6">
+    <section id="pricing" class="py-16 md:py-32 px-4 md:px-6 section-padding">
         <div class="max-w-3xl mx-auto text-center">
-            <div class="bg-white p-12 md:p-20 rounded-[4rem] border-2 border-[#6836ea] relative shadow-[0_40px_100px_-20px_rgba(104,54,234,0.15)]">
-                <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-[#6836ea] text-white px-10 py-3 rounded-2xl font-bold text-lg shadow-xl">
+            <div class="bg-white p-6 md:p-12 lg:p-20 rounded-3xl md:rounded-[4rem] border-2 border-[#6836ea] relative shadow-[0_40px_100px_-20px_rgba(104,54,234,0.15)] card-padding">
+                <div class="absolute -top-4 md:-top-6 left-1/2 -translate-x-1/2 bg-[#6836ea] text-white px-6 md:px-10 py-2 md:py-3 rounded-xl md:rounded-2xl font-bold text-sm md:text-lg shadow-xl whitespace-nowrap">
                     عرض لفترة محدودة ⚡️
                 </div>
 
-                <h2 class="text-4xl font-bold mb-4">ابدأ العمل بذكاء اليوم</h2>
-                <p class="text-gray-500 mb-12">كل ما تحتاجه للظهور كمصمم محترف وتسليم أعمالك فوراً</p>
+                <h2 class="text-2xl md:text-4xl font-bold mb-3 md:mb-4 mt-4 md:mt-0">ابدأ العمل بذكاء اليوم</h2>
+                <p class="text-gray-500 text-sm md:text-base mb-8 md:mb-12">كل ما تحتاجه للظهور كمصمم محترف وتسليم أعمالك فوراً</p>
 
-                <div class="mb-12 bg-gray-50 py-8 rounded-3xl">
-                    <p class="text-gray-400 line-through text-2xl mb-1">338 SAR</p>
-                    <div class="flex items-center justify-center gap-2">
-                        <span class="text-7xl font-black text-[#110144]">169</span>
+                <div class="mb-8 md:mb-12 bg-gray-50 py-6 md:py-8 rounded-2xl md:rounded-3xl">
+                    <p class="text-gray-400 line-through text-xl md:text-2xl mb-1">338 SAR</p>
+                    <div class="flex items-center justify-center gap-1 md:gap-2">
+                        <span class="text-5xl md:text-7xl font-black text-[#110144] price-text">169</span>
                         <div class="text-right">
-                            <p class="text-2xl font-bold text-[#110144]">ريال</p>
-                            <p class="text-xs text-gray-400 font-bold tracking-widest">شامل الضريبة</p>
+                            <p class="text-xl md:text-2xl font-bold text-[#110144]">ريال</p>
+                            <p class="text-[10px] md:text-xs text-gray-400 font-bold tracking-widest">شامل الضريبة</p>
                         </div>
                     </div>
-                    <div class="mt-6 inline-block bg-white border border-dashed border-[#6836ea] px-6 py-3 rounded-2xl">
-                        <p class="text-sm text-gray-600 mb-1">استخدم كود الخصم: <span class="text-[#6836ea] font-bold text-lg">D50</span></p>
+                    <div class="mt-4 md:mt-6 inline-block bg-white border border-dashed border-[#6836ea] px-4 md:px-6 py-2 md:py-3 rounded-xl md:rounded-2xl">
+                        <p class="text-xs md:text-sm text-gray-600 mb-1">استخدم كود الخصم: <span class="text-[#6836ea] font-bold text-base md:text-lg">D50</span></p>
                         <p class="text-[10px] text-gray-400 font-medium">السعر يصبح 169 ريال بعد تطبيق الكود</p>
                     </div>
                 </div>
 
-                <div class="space-y-4 mb-12 text-right max-w-sm mx-auto">
-                    <div class="flex items-center gap-3 font-medium"><svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> وصول لـ 60GB من الموارد المختارة</div>
-                    <div class="flex items-center gap-3 font-medium"><svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> 5 قوالب "Brand Guidelines" عالمية</div>
-                    <div class="flex items-center gap-3 font-medium"><svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> تحديثات مستقبلية "مدى الحياة"</div>
+                <div class="space-y-3 md:space-y-4 mb-8 md:mb-12 text-right max-w-sm mx-auto px-4 md:px-0">
+                    <div class="flex items-center gap-2 md:gap-3 font-medium text-sm md:text-base"><svg class="w-4 h-4 md:w-5 md:h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> وصول لـ 60GB من الموارد المختارة</div>
+                    <div class="flex items-center gap-2 md:gap-3 font-medium text-sm md:text-base"><svg class="w-4 h-4 md:w-5 md:h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> 5 قوالب "Brand Guidelines" عالمية</div>
+                    <div class="flex items-center gap-2 md:gap-3 font-medium text-sm md:text-base"><svg class="w-4 h-4 md:w-5 md:h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> تحديثات مستقبلية "مدى الحياة"</div>
                 </div>
 
-                <a href="https://vectorshelfe.lemonsqueezy.com/" class="block w-full bg-[#6836ea] text-white py-6 rounded-3xl text-2xl font-black hover:bg-[#110144] transition-all transform hover:scale-[1.03] btn-glow">
+                <a href="https://vectorshelfe.lemonsqueezy.com/" class="block w-full bg-[#6836ea] text-white py-4 md:py-6 rounded-2xl md:rounded-3xl text-xl md:text-2xl font-black hover:bg-[#110144] transition-all transform hover:scale-[1.03] btn-glow no-select">
                     امتلك الحزمة الآن
                 </a>
-                <p class="mt-4 text-sm text-gray-400 flex items-center justify-center gap-2 italic font-medium">
-                    تحميل فوري • وصول مباشر • ملفات منظمة
+                <p class="mt-3 md:mt-4 text-xs md:text-sm text-gray-400 flex items-center justify-center gap-1 md:gap-2 italic font-medium flex-wrap">
+                    <span>تحميل فوري</span>
+                    <span>•</span>
+                    <span>وصول مباشر</span>
+                    <span>•</span>
+                    <span>ملفات منظمة</span>
                 </p>
             </div>
         </div>
     </section>
 
     <!-- 6. FAQ (Refined) -->
-    <section id="faq" class="py-24 px-6 bg-white border-t border-gray-100">
+    <section id="faq" class="py-12 md:py-24 px-4 md:px-6 bg-white border-t border-gray-100 section-padding">
         <div class="max-w-3xl mx-auto">
-            <h2 class="text-3xl font-bold text-center mb-16">أجوبة على ما يدور في ذهنك</h2>
-            <div class="space-y-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 md:mb-16">أجوبة على ما يدور في ذهنك</h2>
+            <div class="space-y-6 md:space-y-8">
                 <div class="group">
-                    <h6 class="text-xl font-bold mb-3 flex items-center gap-3 text-[#110144]">
-                        <span class="w-2 h-8 bg-[#6836ea] rounded-full inline-block"></span>
+                    <h6 class="text-lg md:text-xl font-bold mb-2 md:mb-3 flex items-center gap-2 md:gap-3 text-[#110144] faq-title">
+                        <span class="w-1.5 md:w-2 h-6 md:h-8 bg-[#6836ea] rounded-full inline-block flex-shrink-0"></span>
                         كيف تصلني الملفات؟
                     </h6>
-                    <p class="text-gray-500 leading-relaxed pr-5 border-r border-gray-100">بمجرد الشراء، ستظهر لك صفحة التحميل، كما ستصلك نسخة من الروابط فوراً على بريدك الإلكتروني لضمان سهولة الوصول إليها في أي وقت.</p>
+                    <p class="text-gray-500 leading-relaxed pr-4 md:pr-5 border-r border-gray-100 text-sm md:text-base">بمجرد الشراء، ستظهر لك صفحة التحميل، كما ستصلك نسخة من الروابط فوراً على بريدك الإلكتروني لضمان سهولة الوصول إليها في أي وقت.</p>
                 </div>
                 <div class="group">
-                    <h6 class="text-xl font-bold mb-3 flex items-center gap-3 text-[#110144]">
-                        <span class="w-2 h-8 bg-[#6836ea] rounded-full inline-block"></span>
+                    <h6 class="text-lg md:text-xl font-bold mb-2 md:mb-3 flex items-center gap-2 md:gap-3 text-[#110144] faq-title">
+                        <span class="w-1.5 md:w-2 h-6 md:h-8 bg-[#6836ea] rounded-full inline-block flex-shrink-0"></span>
                         هل الموك-آب متوافق مع نسخة فوتوشوب القديمة؟
                     </h6>
-                    <p class="text-gray-500 leading-relaxed pr-5 border-r border-gray-100">نعم، جميع الملفات مصممة بصيغة PSD وتعمل على أغلب نسخ Photoshop التي تدعم Smart Objects.</p>
+                    <p class="text-gray-500 leading-relaxed pr-4 md:pr-5 border-r border-gray-100 text-sm md:text-base">نعم، جميع الملفات مصممة بصيغة PSD وتعمل على أغلب نسخ Photoshop التي تدعم Smart Objects.</p>
                 </div>
                 <div class="group">
-                    <h6 class="text-xl font-bold mb-3 flex items-center gap-3 text-[#110144]">
-                        <span class="w-2 h-8 bg-[#6836ea] rounded-full inline-block"></span>
+                    <h6 class="text-lg md:text-xl font-bold mb-2 md:mb-3 flex items-center gap-2 md:gap-3 text-[#110144] faq-title">
+                        <span class="w-1.5 md:w-2 h-6 md:h-8 bg-[#6836ea] rounded-full inline-block flex-shrink-0"></span>
                         هل أستطيع استخدامها في مشاريعي التجارية؟
                     </h6>
-                    <p class="text-gray-500 leading-relaxed pr-5 border-r border-gray-100">نعم بالتأكيد، الحزمة مخصصة للمصممين المحترفين والهدف منها مساعدتك في مشاريعك التجارية مع العملاء.</p>
+                    <p class="text-gray-500 leading-relaxed pr-4 md:pr-5 border-r border-gray-100 text-sm md:text-base">نعم بالتأكيد، الحزمة مخصصة للمصممين المحترفين والهدف منها مساعدتك في مشاريعك التجارية مع العملاء.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="py-20 px-6 bg-[#fafafa] border-t border-gray-200">
+    <footer class="py-12 md:py-20 px-4 md:px-6 bg-[#fafafa] border-t border-gray-200">
         <div class="max-w-7xl mx-auto flex flex-col items-center">
-            <img src="https://imgg.io/images/2026/04/29/723e70c76f0473409b5177e39d0d9820.png" alt="Logo" class="h-10 w-auto mb-12 grayscale opacity-40">
-            <div class="flex flex-wrap justify-center gap-12 text-sm font-bold text-gray-400 mb-12 uppercase tracking-widest">
+            <img src="https://imgg.io/images/2026/04/29/723e70c76f0473409b5177e39d0d9820.png" alt="Logo" class="h-8 md:h-10 w-auto mb-8 md:mb-12 grayscale opacity-40">
+            <div class="flex flex-wrap justify-center gap-6 md:gap-12 text-xs md:text-sm font-bold text-gray-400 mb-8 md:mb-12 uppercase tracking-widest">
                 <a href="https://x.com/vectorshelfe" class="hover:text-[#6836ea] transition-colors">X / Twitter</a>
                 <a href="https://www.instagram.com/vectorshelfe/" class="hover:text-[#6836ea] transition-colors">Instagram</a>
                 <a href="mailto:vectorshelfe@gmail.com" class="hover:text-[#6836ea] transition-colors">Support Email</a>
